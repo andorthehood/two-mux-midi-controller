@@ -26,7 +26,7 @@ const unsigned long kScanIntervalMs = 10;
 // noisy enough to send random MIDI CC changes.
 const bool kEnabledControls[kMuxCount][kChannelsPerMux] = {
   // Mux B on D10/A10. Enable more channels here as you connect pots.
-  {true, false, false, false, false, false, true, false,
+  {true, true, false, false, false, true, true, true,
    false, false, false, false, false, false, false, false},
 
   // Mux A on D4/A6. Enable more channels here as you connect pots.
@@ -71,7 +71,7 @@ void loop() {
       const int rawValue = analogRead(kMuxSignalPins[mux]);
       smoothedValues[controlIndex] =
           ((smoothedValues[controlIndex] * 7) + rawValue) / 8;
-      const byte ccValue = 127 - (smoothedValues[controlIndex] >> 3);
+      const byte ccValue = smoothedValues[controlIndex] >> 3;
 
       if (lastCcValues[controlIndex] == 255 ||
           abs((int)ccValue - (int)lastCcValues[controlIndex]) > kDeadband) {

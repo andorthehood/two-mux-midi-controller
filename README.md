@@ -22,10 +22,10 @@ floating analog inputs are noisy enough to send random MIDI CC changes.
 ## Current Mapping
 
 - `B0` -> CC 20
+- `B1` -> CC 21
+- `B5` -> CC 25
 - `B6` -> CC 26
-
-Values are inverted in software because the connected potentiometers are wired
-opposite to the preferred MIDI direction.
+- `B7` -> CC 27
 
 ## Build
 
